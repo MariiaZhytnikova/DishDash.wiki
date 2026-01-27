@@ -3,14 +3,20 @@
 - Intent A — “Things I usually buy”
 
 👉 Persistent, user preference
+
 👉 Weekly / recurring shopping
+
 👉 Like milk, eggs, bread, oil
+
 
 - Intent B — “Things I need for THIS cooking session”
 
 👉 Temporary, task-based
+
 👉 Exists only while cooking
+
 👉 Can be cleared after
+
 
 These should never be mixed internally.
 
