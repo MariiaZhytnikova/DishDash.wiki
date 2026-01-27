@@ -1,5 +1,42 @@
-### 📌 Fridge API Documentation
+## 📚 Recipes
+```
+GET /recipes
+```
 
+Response
+```
+Status: 200 OK
+```
+```
+[
+  {
+    "id": 1,
+    "name": "Recipe Name",
+    "mealType": "breakfast",
+    "mainType": "pancakes",
+    "country": "USA",
+    "dietType": ["vegetarian"],
+    "restrictions": ["gluten-free"],
+    "ingredients": [
+      { "name": "flour", "quantity": 1, "unit": "cup" }
+    ],
+    "steps": ["Mix", "Cook"],
+    "description": "..."
+  },
+  ...
+]
+```
+Error
+```
+{
+  "error": "failed to load recipes"
+}
+```
+🧪 Curl Test
+```
+curl -X GET http://localhost:8080/recipes
+```
+## 📌 Fridge API Documentation
 
 Endpoint | Action | Request | Response
 -- | -- | -- | --
@@ -138,3 +175,102 @@ curl -X POST http://localhost:8080/fridge/decrease \
     "quantity": 1
   }'
 ```
+
+
+## 🔍 Search API Documentation (with fridge behavior)
+```
+POST /search
+```
+
+####1️⃣ If fridge is provided
+
+✅ Server uses the provided fridge only
+❌ Does NOT read from stored fridge file
+✔️ This allows temporary fridge simulation (example: “I want to cook with these ingredients only”)
+
+Request Body
+```
+{
+  "fridge": {
+    "fresh": [
+      {"name": "egg", "quantity": 6, "unit": "pcs"},
+      {"name": "milk", "quantity": 1, "unit": "l"}
+    ],
+    "pantry": [
+      {"name": "rice", "quantity": 1, "unit": "kg"}
+    ],
+    "rare": []
+  },
+  "settings": {
+    "query": "pancake",
+    "mealType": "breakfast",
+    "dietType": ["vegetarian"]
+  }
+}
+```
+
+✅ Server uses the provided fridge only
+❌ Does NOT read from stored fridge file
+✔️ This allows temporary fridge simulation (example: “I want to cook with these ingredients only”)
+
+Response
+```
+[
+  {
+    "Recipe": { ... },
+    "MatchScore": 0.33,
+    "FinalScore": 0.53,
+    "MissingIngredients": [
+      {"name": "flour", "quantity": 1, "unit": "cup"}
+    ],
+    "IsFavorite": false
+  }
+]
+```
+
+#### 2️⃣ If fridge is missing
+
+✅ Server loads saved fridge from file
+
+```
+{
+  "settings": {
+    "query": "pancake"
+  }
+}
+```
+
+Response
+```
+[
+  {
+    "Recipe": { ... },
+    "MatchScore": 0.33,
+    "FinalScore": 0.53,
+    "MissingIngredients": [
+      {"name": "flour", "quantity": 1, "unit": "cup"}
+    ],
+    "IsFavorite": false
+  }
+]
+```
+🧪 Curl Tests
+✅ With fridge (temporary)
+curl -X POST http://localhost:8080/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "fridge": {
+      "fresh": [{"name":"egg","quantity":6,"unit":"pcs"}],
+      "pantry": [],
+      "rare": []
+    },
+    "settings": {"query": "omelette"}
+  }'
+
+✅ Without fridge (uses stored file)
+curl -X POST http://localhost:8080/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "settings": {"query": "omelette"}
+  }'
+
