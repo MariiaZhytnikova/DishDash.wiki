@@ -132,6 +132,7 @@ Response
 ```
 200 OK → quantity increased
 ```
+```
 400 Bad Request → ingredient not found
 ```
 Curl test
@@ -273,8 +274,6 @@ curl -X POST http://localhost:8080/search \
   -d '{
     "settings": {"query": "omelette"}
   }'
-
-
 
 ## ⭐ Favorites API Documentation (No image)
 
