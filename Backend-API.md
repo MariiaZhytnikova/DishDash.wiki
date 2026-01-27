@@ -183,7 +183,7 @@ curl -X POST http://localhost:8080/fridge/decrease \
 POST /search
 ```
 
-####1️⃣ If fridge is provided
+#### If fridge is provided
 
 ✅ Server uses the provided fridge only
 ❌ Does NOT read from stored fridge file
@@ -229,7 +229,7 @@ Response
 ]
 ```
 
-#### 2️⃣ If fridge is missing
+#### If fridge is missing
 
 ✅ Server loads saved fridge from file
 
@@ -321,4 +321,122 @@ GET /favorites
 Curl
 ```
 curl -X GET http://localhost:8080/favorites
+```
+
+## 🛍️ Shopping list
+
+✅ 1) Check Missing Ingredients
+```
+POST /cook/check
+```
+Request
+```
+{
+  "recipeId": 24,
+}
+```
+Response
+```
+{
+  "recipeId": 24,
+  "missing": [
+    {"name": "bell pepper", "quantity": 1, "unit": "pcs"},
+    {"name": "spinach", "quantity": 1, "unit": "cup"}
+  ],
+  "hasAll": false
+}
+```
+✅ 2) Add Missing to Shopping List
+```
+POST /shopping/add
+```
+Request
+```
+{
+  "recipeId": 24,
+  "fridge": { ...optional... }
+}
+
+Response
+{
+  "status": "ok",
+  "added": [
+    {"name": "bell pepper", "quantity": 1, "unit": "pcs"},
+    {"name": "spinach", "quantity": 1, "unit": "cup"}
+  ]
+}
+
+✅ 3) Create Shopping List from multiple recipes
+```
+POST /shopping/create
+```
+Request
+```
+{
+  "recipeIds": [24, 31, 115],
+}
+```
+Response
+{
+  "list": [
+    {"name":"bell pepper","quantity":1,"unit":"pcs"},
+    {"name":"spinach","quantity":1,"unit":"cup"},
+    {"name":"flour","quantity":1,"unit":"cup"}
+  ]
+}
+
+### ✅ “Cook now”
+
+When user cooks:
+
+- Decrease ingredients from fridge automatically
+- Update fridge file
+
+```
+POST /cook/start
+```
+
+🧩 Final UX (User-Friendly)
+
+**Click Cook** - Backend returns missing ingredients
+
+User chooses:
+
+- “I already have it” → start cooking
+- “Add to shopping list” → save missing ingredients
+
+### ✅ “Order delivery" or "Send shopping list" 
+
+- Increase ingredients in fridge automatically
+- Update fridge file
+
+```
+POST /cook/buy
+```
+```
+POST /shopping/create
+```
+```
+curl -X POST http://localhost:8080/shopping/create \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [
+      { "name": "tomato", "quantity": 3, "unit": "pcs" },
+      { "name": "rice", "quantity": 1, "unit": "kg" }
+    ]
+  }'
+```
+
+POST /shopping/add
+POST /shopping/remove
+
+```
+GET /list
+```
+
+```
+POST /shopping/clear
+```
+```
+curl -X POST http://localhost:8080/shopping/clear
 ```
