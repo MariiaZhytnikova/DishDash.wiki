@@ -274,3 +274,52 @@ curl -X POST http://localhost:8080/search \
     "settings": {"query": "omelette"}
   }'
 
+
+
+## ⭐ Favorites API Documentation (No image)
+
+### Add Favorite
+```
+POST /favorites/add
+```
+Request Body
+```
+{
+  "id": 24,
+  "name": "Vegetarian Veggie Omelette"
+}
+```
+Curl
+```
+curl -X POST http://localhost:8080/favorites/add \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": 24,
+    "name": "Vegetarian Veggie Omelette"
+  }'
+```
+### Remove Favorite
+```
+POST /favorites/remove
+```
+Request Body
+```
+{
+  "id": 24
+}
+```
+Curl
+```
+curl -X POST http://localhost:8080/favorites/remove \
+  -H "Content-Type: application/json" \
+  -d '{"id": 24}'
+```
+
+✅ 3) List Favorites
+```
+GET /favorites
+```
+Curl
+```
+curl -X GET http://localhost:8080/favorites
+```
