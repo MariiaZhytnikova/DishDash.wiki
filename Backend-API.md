@@ -38,16 +38,60 @@ curl -X GET http://localhost:8080/recipes
 ```
 ## 📌 Fridge API Documentation
 
-Endpoint | Action | Request | Response
--- | -- | -- | --
-/fridge/add | add position | section + ingredient | 200 / 400
-/fridge/remove | delete position | section + name | 200 / 400
-/fridge/increase | increase qty | section + name + qty | 200 / 400
-/fridge/decrease | decrease qty | section + name + qty | 200 / 400
+### Get fridge
 
+```
+GET /fridge
+```
+Response
+```
+{
+  "fresh": [
+    { "name": "egg", "quantity": 6, "unit": "pcs" }
+  ],
+  "pantry": [
+    { "name": "rice", "quantity": 1, "unit": "kg" }
+  ],
+  "rare": []
+}
+```
+Curl:
+```
+curl http://localhost:8080/fridge/
+```
+### Get single section
 
+```
+GET /fridge/{section}
+```
 
-✅ 1. Add Position
+Where {section} is:
+
+- fresh
+- pantry
+- rare
+
+Response
+
+```
+[
+  { "name": "egg", "quantity": 6, "unit": "pcs" }
+]
+```
+Curl:
+- Fresh
+```
+    curl http://localhost:8080/fridge/fresh
+```
+- Pantry
+```
+    curl http://localhost:8080/fridge/pantry
+```
+- Rare
+```
+    curl http://localhost:8080/fridge/rare
+```
+### Add Position
 
 Add a new ingredient position (can be quantity 0)
 ```
@@ -85,7 +129,7 @@ curl -X POST http://localhost:8080/fridge/add \
   }'
 ```
 
-### ✅ 2. Delete Position
+### Delete Position
 
 Delete an ingredient position completely
 ```
@@ -114,7 +158,7 @@ curl -X POST http://localhost:8080/fridge/remove \
     "name": "egg"
   }'
 ```
-### ✅ 3. Increase Quantity
+### Increase Quantity
 
 Increase amount of ingredient
 ```
@@ -145,7 +189,7 @@ curl -X POST http://localhost:8080/fridge/increase \
     "quantity": 2
   }'
 ```
-### ✅ 4. Decrease Quantity
+### Decrease Quantity
 
 Decrease amount of ingredient (minimum 0)
 ```
@@ -176,8 +220,6 @@ curl -X POST http://localhost:8080/fridge/decrease \
     "quantity": 1
   }'
 ```
-
-
 ## 🔍 Search API Documentation (with fridge behavior)
 ```
 POST /search
@@ -410,32 +452,100 @@ User chooses:
 - Increase ingredients in fridge automatically
 - Update fridge file
 
+### Get all shopping list 
 ```
-POST /cook/buy
+POST /shopping
 ```
+Response
 ```
-POST /shopping/create
+{
+  "items": [
+    {"name": "milk", "quantity": 2, "unit": "l"},
+    {"name": "eggs", "quantity": 6, "unit": "pcs"},
+    {"name": "rice", "quantity": 1, "unit": "kg"}
+  ]
+}
 ```
+
+Curl:
 ```
-curl -X POST http://localhost:8080/shopping/create \
+curl -X GET http://localhost:8080/shopping
+```
+
+### Add / change ingredient in shopping list
+
+```
+POST /shopping/set
+```
+
+Request
+```
+{
+  "name": "milk",
+  "quantity": 3,
+  "unit": "l"
+}
+```
+
+Backend:
+- if exists → overwrite quantity
+- if not → add new
+Response
+```
+{
+  "success": true
+}
+```
+
+Curl:
+```
+curl -X POST http://localhost:8080/shopping/set \
   -H "Content-Type: application/json" \
   -d '{
-    "items": [
-      { "name": "tomato", "quantity": 3, "unit": "pcs" },
-      { "name": "rice", "quantity": 1, "unit": "kg" }
-    ]
+    "name": "milk",
+    "quantity": 3,
+    "unit": "l"
   }'
 ```
 
-POST /shopping/add
+### Remove ingredient from list
+
+```
 POST /shopping/remove
-
 ```
-GET /list
+Request
+```
+{
+  "name": "milk"
+}
+```
+Response
+```
+{
+  "success": true
+}
 ```
 
+Curl
+```
+curl -X POST http://localhost:8080/shopping/remove \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "milk"
+  }'
+```
+
+### Clear shopping list
 ```
 POST /shopping/clear
+```
+Removes all ingredients from shopping list
+
+Response
+```
+{
+  "success": true
+}
 ```
 ```
 curl -X POST http://localhost:8080/shopping/clear
