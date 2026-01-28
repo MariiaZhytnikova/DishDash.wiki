@@ -225,6 +225,23 @@ curl -X POST http://localhost:8080/fridge/decrease \
 POST /search
 ```
 
+
+package models
+
+Avalible filters - **Settings**
+
+```
+type FilterSettings struct {
+	Query        string   `json:"query"`
+	MealType     string   `json:"mealType"`
+	MainType     string   `json:"mainType"`
+	DietType     []string `json:"dietType"`
+	Restrictions []string `json:"restrictions"`
+	Country      []string `json:"country"`
+}
+```
+
+
 #### If fridge is provided
 
 ✅ Server uses the provided fridge only
