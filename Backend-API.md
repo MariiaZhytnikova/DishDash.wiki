@@ -365,9 +365,9 @@ Curl
 curl -X GET http://localhost:8080/favorites
 ```
 
-## 🛍️ Shopping list
+## 👩‍🍳 Cooking options
 
-✅ 1) Check Missing Ingredients
+### ✅ Check Missing Ingredients
 ```
 POST /cook/check
 ```
@@ -388,71 +388,58 @@ Response
   "hasAll": false
 }
 ```
-✅ 2) Add Missing to Shopping List
+
+### ✅ Enough ingredients:
+    - Decrease ingredients from fridge automatically
+    - Update fridge file
+```
+    POST /cook/start
+```
+
+### ✅ Missing ingredients:
+     - Backend returns missing ingredients
+     - “Add to shopping list” → save missing ingredients
+
+## 🛍️ Shopping list
+
+### Add Missing to Shopping List
+
 ```
 POST /shopping/add
 ```
+
+- add missing ingredients to shopping list
+- if shopping list doesn't exist create new one
+
 Request
 ```
 {
-  "recipeId": 24,
-  "fridge": { ...optional... }
+  {"name": "milk", "quantity": 1, "unit": "l"},
+  {"name": "eggs", "quantity": 6, "unit": "pcs"}
 }
+```
 
 Response
-{
-  "status": "ok",
-  "added": [
-    {"name": "bell pepper", "quantity": 1, "unit": "pcs"},
-    {"name": "spinach", "quantity": 1, "unit": "cup"}
-  ]
-}
-
-✅ 3) Create Shopping List from multiple recipes
 ```
-POST /shopping/create
-```
-Request
-```
-{
-  "recipeIds": [24, 31, 115],
-}
-```
-Response
-{
-  "list": [
-    {"name":"bell pepper","quantity":1,"unit":"pcs"},
-    {"name":"spinach","quantity":1,"unit":"cup"},
-    {"name":"flour","quantity":1,"unit":"cup"}
-  ]
-}
-
-### ✅ “Cook now”
-
-When user cooks:
-
-- Decrease ingredients from fridge automatically
-- Update fridge file
-
-```
-POST /cook/start
+- HTTP 200 OK if success
+- HTTP 400 if bad request
+- HTTP 500 if storage fails
 ```
 
-🧩 Final UX (User-Friendly)
+Curl
+```
+curl -X POST http://localhost:8080/shopping/add \
+  -H "Content-Type: application/json" \
+  -d '{"name":"milk","quantity":1,"unit":"l"}'
 
-**Click Cook** - Backend returns missing ingredients
+```
+```
+curl -X POST http://localhost:8080/shopping/add \
+  -H "Content-Type: application/json" \
+  -d '[{"name":"milk","quantity":1,"unit":"l"},{"name":"eggs","quantity":6,"unit":"pcs"}]'
 
-User chooses:
-
-- “I already have it” → start cooking
-- “Add to shopping list” → save missing ingredients
-
-### ✅ “Order delivery" or "Send shopping list" 
-
-- Increase ingredients in fridge automatically
-- Update fridge file
-
-### Get all shopping list 
+```
+### Get full shopping list 
 ```
 POST /shopping
 ```
@@ -466,7 +453,6 @@ Response
   ]
 }
 ```
-
 Curl:
 ```
 curl -X GET http://localhost:8080/shopping
@@ -550,3 +536,8 @@ Response
 ```
 curl -X POST http://localhost:8080/shopping/clear
 ```
+
+
+
+- Increase ingredients in fridge automatically
+- Update fridge file
