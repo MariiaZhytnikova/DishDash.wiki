@@ -252,10 +252,6 @@ Request Body
 }
 ```
 
-✅ Server uses the provided fridge only
-❌ Does NOT read from stored fridge file
-✔️ This allows temporary fridge simulation (example: “I want to cook with these ingredients only”)
-
 Response
 ```
 [
@@ -298,7 +294,9 @@ Response
 ]
 ```
 🧪 Curl Tests
-✅ With fridge (temporary)
+
+✅ With fridge (custom list of ingredients)
+```
 curl -X POST http://localhost:8080/search \
   -H "Content-Type: application/json" \
   -d '{
@@ -309,15 +307,18 @@ curl -X POST http://localhost:8080/search \
     },
     "settings": {"query": "omelette"}
   }'
+```
 
 ✅ Without fridge (uses stored file)
+```
 curl -X POST http://localhost:8080/search \
   -H "Content-Type: application/json" \
   -d '{
     "settings": {"query": "omelette"}
   }'
+```
 
-## ⭐ Favorites API Documentation (No image)
+## ⭐ Favorites API Documentation
 
 ### Add Favorite
 ```
