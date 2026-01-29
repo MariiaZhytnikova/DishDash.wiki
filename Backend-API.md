@@ -273,6 +273,59 @@ curl -X POST http://localhost:8080/fridge/decrease \
     "quantity": 1
   }'
 ```
+
+### Decrease/Increase Quantity by list of ingredients
+```
+POST /fridge/increase-list
+POST /fridge/decrease-list
+```
+Request
+
+```
+[
+  {
+    "name": "Tomato",
+    "quantity": 2,
+    "unit": "pcs"
+  },
+  {
+    "name": "Salt",
+    "quantity": 1,
+    "unit": "tsp"
+  }
+]
+```
+Response
+
+200 OK
+
+Error
+
+```
+invalid body
+<storage error message>
+```
+
+Curl
+Increase (adds to rare if missing)
+```
+curl -X POST http://localhost:8080/fridge/increase-list \
+  -H "Content-Type: application/json" \
+  -d '[
+    {"name":"Salt","quantity":1,"unit":"tsp"},
+    {"name":"Tomato","quantity":2,"unit":"pcs"}
+  ]'
+```
+
+Decrease
+```
+curl -X POST http://localhost:8080/fridge/decrease-list \
+  -H "Content-Type: application/json" \
+  -d '[
+    {"name":"Tomato","quantity":1,"unit":"pcs"}
+  ]'
+```
+
 ## 🔍 Search API Documentation (with fridge behavior)
 ```
 POST /search
@@ -386,58 +439,6 @@ curl -X POST http://localhost:8080/search \
   -d '{
     "settings": {"query": "omelette"}
   }'
-```
-
-### Decrease/Increase Quantity by list of ingredients
-```
-POST /fridge/increase-list
-POST /fridge/decrease-list
-```
-Request
-
-```
-[
-  {
-    "name": "Tomato",
-    "quantity": 2,
-    "unit": "pcs"
-  },
-  {
-    "name": "Salt",
-    "quantity": 1,
-    "unit": "tsp"
-  }
-]
-```
-Response
-
-200 OK
-
-Error
-
-```
-invalid body
-<storage error message>
-```
-
-Curl
-Increase (adds to rare if missing)
-```
-curl -X POST http://localhost:8080/fridge/increase-list \
-  -H "Content-Type: application/json" \
-  -d '[
-    {"name":"Salt","quantity":1,"unit":"tsp"},
-    {"name":"Tomato","quantity":2,"unit":"pcs"}
-  ]'
-```
-
-Decrease
-```
-curl -X POST http://localhost:8080/fridge/decrease-list \
-  -H "Content-Type: application/json" \
-  -d '[
-    {"name":"Tomato","quantity":1,"unit":"pcs"}
-  ]'
 ```
 
 ## ⭐ Favorites API Documentation
