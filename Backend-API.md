@@ -81,7 +81,13 @@ Status | Reason | Description
 500 | Internal Server Error | Failed to load recipes or fridge
 
 Curl
-
+```
+curl -X GET http://localhost:8080/recipes/1
+```
+```
+curl -X GET http://localhost:8080/recipes/abc
+```
+# Response: 400 invalid recipe id
 
 ## 📌 Fridge API Documentation
 
