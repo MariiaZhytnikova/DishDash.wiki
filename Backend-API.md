@@ -36,6 +36,53 @@ Error
 ```
 curl -X GET http://localhost:8080/recipes
 ```
+
+### Get chosen recipe
+```
+GET /recipes/{id}
+```
+Description:
+
+Returns detailed information about a specific recipe, including which ingredients are available in your fridge, which are missing, and a summary.
+
+Response:
+200 OK – JSON object with recipe details.
+
+```
+{
+  "id": 1,
+  "mealType": "Lunch",
+  "ingredients": [
+    {
+      "name": "Tomato",
+      "quantity": 2,
+      "unit": "pcs",
+      "missing": 0
+    },
+    {
+      "name": "Lettuce",
+      "quantity": 1,
+      "unit": "head",
+      "missing": 1
+    }
+  ],
+  "description": "Fresh healthy salad",
+  "summary": {
+    "available": 1,
+    "missing": 1
+  }
+}
+```
+Error Responses:
+Status | Reason | Description
+-- | -- | --
+400 | Invalid ID | Recipe ID is not a number
+404 | Recipe Not Found | No recipe with the given ID
+500 | Internal Server Error | Failed to load recipes or fridge
+
+Curl
+
+
 ## 📌 Fridge API Documentation
 
 ### Get fridge
@@ -559,3 +606,8 @@ curl -X POST http://localhost:8080/shopping/clear
 
 - Increase ingredients in fridge automatically
 - Update fridge file
+
+
+
+
+
