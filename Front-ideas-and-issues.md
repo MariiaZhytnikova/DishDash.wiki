@@ -1,2 +1,3 @@
 - Think about measurement units and how to improve the UX for adding a new ingredient.
-- Add a little popup window which shows a message - you deleted <item>,cancel (button)
+- Add a little popup window which shows a message - you deleted <item>, cancel (button)
+- add + - buttons to ingredient card
