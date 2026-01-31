@@ -1,0 +1,24 @@
+The ... is called the spread operator in JavaScript/TypeScript. It "spreads" or unpacks the elements from an array.
+
+What it does:
+Instead of creating nested arrays, it flattens all elements into a single array:
+
+**WITHOUT spread operator (❌ creates nested array)**
+```bash
+const allIngredients = [
+  fridge.fresh,      // entire array as one element
+  fridge.pantry,     // entire array as one element
+  fridge.rare        // entire array as one element
+];
+```
+- Result: [[ing1, ing2], [ing3, ing4], [ing5, ing6]]
+
+**WITH spread operator (✅ flattens into single array)**
+```bash
+const allIngredients = [
+  ...fridge.fresh,   // all elements from fresh
+  ...fridge.pantry,  // all elements from pantry
+  ...fridge.rare     // all elements from rare
+];
+```
+- Result: [ing1, ing2, ing3, ing4, ing5, ing6]
