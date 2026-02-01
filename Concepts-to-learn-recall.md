@@ -24,6 +24,7 @@ const allIngredients = [
 - Result: [ing1, ing2, ing3, ing4, ing5, ing6]
 
 ** isActive **
+```bash
 <NavLink to="/ingredients">
   {({ isActive }) => (  // ← React Router passes this object
     <>
@@ -32,3 +33,4 @@ const allIngredients = [
     </>
   )}
 </NavLink>
+```
