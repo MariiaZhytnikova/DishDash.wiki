@@ -661,7 +661,24 @@ Response
 curl -X POST http://localhost:8080/shopping/clear
 ```
 
+## ✉️ Send shopping list by mail
 
+```
+POST /shopping/send
+```
+
+Request
+```
+{
+  "email": "user@example.com"
+}
+```
+Request struct
+```
+type SendShoppingRequest struct {
+	Email string `json:"email"`
+}
+```
 
 - Increase ingredients in fridge automatically
 - Update fridge file
