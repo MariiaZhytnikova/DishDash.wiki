@@ -22,3 +22,13 @@ const allIngredients = [
 ];
 ```
 - Result: [ing1, ing2, ing3, ing4, ing5, ing6]
+
+** isActive **
+<NavLink to="/ingredients">
+  {({ isActive }) => (  // ← React Router passes this object
+    <>
+      <NavIcon src={isActive ? "/icons/active.svg" : "/icons/default.svg"} />
+      <Text>Ingredients</Text>
+    </>
+  )}
+</NavLink>
