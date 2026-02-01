@@ -2,3 +2,4 @@
 - Add a little popup window which shows a message - you deleted <item>, cancel (button)
 - add + - buttons to ingredient card
 - add skeleton screen for UX improvement
+- check paths to be displayed correctly
