@@ -664,7 +664,7 @@ curl -X POST http://localhost:8080/shopping/clear
 ## ✉️ Send shopping list by mail
 
 ```
-POST /shopping/send
+POST /shopping/email
 ```
 
 Request
