@@ -34,3 +34,9 @@ const allIngredients = [
   )}
 </NavLink>
 ```
+The <></> is a React Fragment - it's a wrapper that lets you return multiple elements without adding extra DOM nodes.
+The benefit of Fragment (<></>):
+
+Returns multiple elements ✅
+Doesn't add extra DOM element ✅
+Keeps your HTML clean ✅
